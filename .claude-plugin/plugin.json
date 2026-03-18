@@ -3,6 +3,6 @@
   "description": "A comprehensive skill suite for design system teams at enterprise scale. 29 skills across 7 domains: system intelligence, contribution & governance, documentation & knowledge, adoption & health, product team partnership, AI-augmented creation, and AI readiness. All integrations optional — works with any DS platform, or none.",
   "version": "0.1.0",
   "license": "UNLICENSED",
-  "homepage": "https://github.com/knapsack-labs/ds-skills-suite",
-  "repository": "https://github.com/knapsack-labs/ds-skills-suite"
+  "homepage": "https://github.com/knapsack-labs/design-system-skills",
+  "repository": "https://github.com/knapsack-labs/design-system-skills"
 }

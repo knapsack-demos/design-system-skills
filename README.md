@@ -10,7 +10,7 @@ Every integration is optional. Works with a fully instrumented enterprise setup 
 
 ```bash
 # Add the marketplace
-/plugin add https://github.com/knapsack-labs/ds-skills-suite/raw/main/marketplace.json
+/plugin add https://github.com/knapsack-labs/design-system-skills/raw/main/marketplace.json
 
 # Install the plugin
 /plugin install design-system-skills
@@ -20,7 +20,7 @@ Every integration is optional. Works with a fully instrumented enterprise setup 
 
 ```bash
 # Clone the repo
-git clone https://github.com/knapsack-labs/ds-skills-suite.git
+git clone https://github.com/knapsack-labs/design-system-skills.git
 
 # Run Claude Code with the plugin
 claude --plugin-dir ./design-system-skills
