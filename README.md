@@ -1,170 +1,151 @@
 # Design System Skills for Claude Code
 
-A comprehensive skill suite for design system teams at enterprise scale. 29 skills across 7 domains that help DS teams operate as coordination infrastructure — absorbing support tax, strengthening governance, and preparing the system to serve both humans and AI agents.
+Most design system teams are drowning in coordination work. Answering the same Slack questions. Reviewing PRs against rules no one can find the rationale for. Producing adoption reports that count components when leadership wants to know about delivery impact. Running governance processes that product teams experience as friction rather than infrastructure.
 
-Every integration is optional. Works with a fully instrumented enterprise setup (Figma, GitHub, Linear, Slack, Notion, DS platform MCPs) or with no integrations at all — skills degrade gracefully and work from conversation context when needed.
+This is a suite of 29 skills that absorb that tax. They detect your integrations at runtime, degrade gracefully when tools are missing, and get smarter over time through a shared Decision Memory that accumulates the *why* behind every call the team makes.
 
-## Installation
+Every integration is optional. The skills work with a fully instrumented enterprise setup — Figma, GitHub, Linear, Slack, Notion, your DS platform — or with nothing at all, operating from conversation context alone. No configuration required to start. The system meets you where you are.
 
-### From GitHub (recommended)
+## Getting Started
 
-```bash
-# Add the marketplace
-/plugin add https://github.com/knapsack-labs/design-system-skills/raw/main/marketplace.json
-
-# Install the plugin
-/plugin install design-system-skills
-```
-
-### Local development
+Clone the repo and point Claude Code at it:
 
 ```bash
-# Clone the repo
 git clone https://github.com/knapsack-labs/design-system-skills.git
-
-# Run Claude Code with the plugin
-claude --plugin-dir ./design-system-skills
 ```
 
-### Verify installation
-
-After installing, run any skill as a slash command:
+The skills live in `.claude/skills/` and register as slash commands. Run any skill directly:
 
 ```
 /ds-maturity-assessment
 ```
 
-Claude will detect your available integrations, ask for any needed configuration, and run the skill.
+Claude detects available integrations, asks for preferences on first use, and runs the skill.
 
-## Configuration
+### Integrations
 
-**No configuration is required to get started.** Skills detect available MCP integrations at runtime and ask for preferences on first use.
-
-Optional integrations that enhance the skills (all detected automatically):
+All detected automatically. All optional.
 
 | Integration | What it enables |
 |------------|----------------|
+| **DS Platform MCP** (Knapsack, Zeroheight, Supernova, etc.) | Component data, tokens, patterns, governance rules |
 | **Figma MCP** | Design specs, variables, component structure, Code Connect |
 | **GitHub MCP** | Code search, PR review, contributor analysis, component scanning |
 | **Linear MCP** | Issue tracking, project management, cycle data |
 | **Slack MCP** | Question gathering, signal synthesis, announcements |
 | **Notion MCP** | Decision storage, report publishing, team documentation |
-| **DS Platform MCP** (Zeroheight, Supernova, Knapsack, etc.) | Component data, tokens, patterns, governance rules |
 | **Axe / Accessibility MCP** | Automated WCAG auditing |
 | **Playwright MCP** | Browser-based component testing |
-| **Storybook MCP** | Component manifests, visual testing |
-
-When a skill needs a user preference (where to store decisions, which source is authoritative, whether to post directly or review first), it asks once and remembers for the session.
 
 ## Skills
 
 ### Foundation Layer: Decision Memory
 
-These two skills form the knowledge backbone of the suite. Every other skill can query the Decision Memory for rationale behind past decisions. Start here.
+Every other skill in the suite can query Decision Memory for rationale behind past decisions. This is the backbone — the part that turns a collection of tools into a system that compounds.
 
-**`/ds-decision-record`** — After any DS decision (component approved/rejected, token naming convention chosen, governance rule changed), capture the what, why, and alternatives considered. Run whenever the team makes a call worth remembering.
+**`/ds-decision-record`** — Capture a decision with its rationale, alternatives, and context. Run whenever the team makes a call worth remembering.
 
-**`/ds-decision-query`** — When anyone asks "why did we do X?" or "what's our stance on Y?", query the decision history for relevant rationale. Also called internally by other skills like `/ds-support-answer` and `/ds-governance-review`.
-
----
-
-### Domain 1: System Intelligence
-
-Skills that observe and detect — understanding the current state of the design system across sources, tokens, adoption, and maturity.
-
-**`/ds-health-check`** — Run periodically (weekly/monthly) or before a leadership review to generate a health assessment covering source parity, token coverage, contribution velocity, and delivery outcomes. Produces a leadership-ready narrative, not a raw dashboard.
-
-**`/ds-token-audit`** — Run when onboarding a new brand/theme, preparing for a W3C/DTCG migration, or periodically to check naming consistency, semantic coverage, unused tokens, cross-source parity, and AI-readiness. Flags where token architecture is carrying intent vs. just carrying values.
-
-**`/ds-source-parity`** — Run when design-code drift is suspected or before a major release. Compares what's in Figma against what's in code, surfaces conflicts, and recommends which source should be authoritative. Turns silent disagreement into visible decisions.
-
-**`/ds-impact-analysis`** — Run before deprecating or changing a component/token. Answers "if we change X, who's affected and how badly?" by scanning consuming codebases, then generates per-team impact summaries.
-
-**`/ds-maturity-assessment`** — Run when a new team is adopting the DS, during annual planning, or when deciding where to invest next. Assesses maturity across tokens, governance, documentation, AI readiness, and contribution model — starting from what's already working, not theoretical ideals.
+**`/ds-decision-query`** — Query the decision history. "Why did we do X?" "What's our stance on Y?" Also called internally by `/ds-support-answer`, `/ds-governance-review`, and others.
 
 ---
 
-### Domain 2: Contribution & Governance
+### System Intelligence
 
-Skills that classify, route, and review — making the right thing the easy thing for contributors while maintaining system integrity.
+Skills that observe and detect — understanding the current state across sources, tokens, adoption, and maturity.
 
-**`/ds-contribution-triage`** — Run when a new contribution comes in (PR, proposal, Slack request). Classifies it (fix/small/large/new), checks for duplicates, assesses contributor context (team adoption level, prior history), and routes to the right workflow. High-trust contributors get fast-tracked.
+**`/ds-health-check`** — Periodic health assessment covering source parity, token coverage, contribution velocity, and delivery outcomes. Produces a leadership-ready narrative, not a raw dashboard.
 
-**`/ds-governance-review`** — Run when a component or pattern proposal needs evaluation. Reviews against naming conventions, token usage, accessibility, and brand rules — surfacing the *why* from Decision Memory and offering a path to compliance, not just a pass/fail gate.
+**`/ds-token-audit`** — Audit naming consistency, semantic coverage, W3C/DTCG compliance, cross-source parity, and AI-readiness. Flags where token architecture is carrying intent versus just carrying values.
 
-**`/ds-deprecation-plan`** — Run when a component or token needs to be retired. Identifies all consumers, generates per-team migration guides, creates tracking tickets, and drafts announcements. Orchestrates the full lifecycle instead of a single changelog entry.
+**`/ds-source-parity`** — Compare what's in Figma against what's in code. Surface conflicts. Recommend which source should be authoritative. Turn silent disagreement into visible decisions.
 
-**`/ds-release-notes`** — Run at each DS release. Generates categorized release notes (new/enhanced/fixed/deprecated/breaking) from Git history, tailored for different audiences (devs, designers, PMs). Optionally posts to Slack or Notion.
+**`/ds-impact-analysis`** — Before deprecating or changing a component: "If we change X, who's affected and how badly?" Scans consuming codebases, generates per-team impact summaries.
 
----
-
-### Domain 3: Documentation & Knowledge
-
-Skills that generate, recommend, and answer — reducing the documentation burden while making DS knowledge accessible to everyone.
-
-**`/ds-component-doc`** — Run when a new component ships or an existing one changes significantly. Generates documentation from code and design specs — description, usage guidance, props/API, do/don't examples, accessibility notes. Adapts to the reader's role (designer vs. developer vs. PM).
-
-**`/ds-usage-guidance`** — Run when a product team asks "which component should I use for X?" Queries the component library, Decision Memory, and pattern docs to produce a structured recommendation with rationale and code examples.
-
-**`/ds-onboarding-guide`** — Run when a new team or engineer starts consuming the DS. Generates a personalized onboarding guide based on their tech stack, likely component needs, and common pitfalls — so the DS team doesn't have to walk each new consumer through manually.
-
-**`/ds-support-answer`** — Run on any incoming DS usage question (Slack, office hours, ad hoc). Searches documentation, Decision Memory, and patterns to produce an answer. DS team reviews before posting, or auto-posts for high-confidence answers. Every answer strengthens the Decision Memory.
+**`/ds-maturity-assessment`** — Assess maturity across tokens, governance, documentation, AI readiness, and contribution model. Starts from what's already working, not theoretical ideals.
 
 ---
 
-### Domain 4: Adoption & Health
+### Contribution & Governance
 
-Skills that measure, synthesize, and track — translating system activity into outcomes that leadership and the DS team can act on.
+Making the right thing the easy thing for contributors while maintaining system integrity. Every governance skill here operates as a suggestion engine — guide, don't police.
 
-**`/ds-adoption-report`** — Run monthly or quarterly for leadership. Translates system usage into delivery outcomes — time-to-ship, rework reduction, onboarding speed — using industry benchmarks to project ROI. Leads with what the system enabled, not adoption counts.
+**`/ds-contribution-triage`** — Classify incoming contributions (fix/small/large/new), check for duplicates, assess contributor context, route to the right workflow. High-trust contributors get fast-tracked.
 
-**`/ds-survey-synthesis`** — Run after a satisfaction survey, or periodically to synthesize signals from office hours notes, Slack threads, and support tickets. Identifies themes, sentiment trends, and top pain points, then outputs prioritized improvement recommendations.
+**`/ds-governance-review`** — Review a proposal against naming conventions, token usage, accessibility, and brand rules. Surfaces the *why* from Decision Memory and offers a path to compliance, not just a pass/fail.
 
-**`/ds-contributor-health`** — Run monthly to track contribution patterns across teams. Who's contributing, what types, velocity trends, and early warning signs of disengagement (teams that stopped contributing, rising workaround signals).
+**`/ds-deprecation-plan`** — Orchestrate the full deprecation lifecycle: identify consumers, generate migration guides, create tickets, draft announcements.
 
----
-
-### Domain 5: Product Team Partnership
-
-Skills that review, guide, and prepare — making the DS team a force multiplier for product teams instead of a bottleneck.
-
-**`/ds-pr-review`** — Run on PRs from product teams (or integrate as an automated reviewer). Checks component usage, token adherence, accessibility patterns, naming conventions. Leaves suggestions with rationale — a guide, not a gatekeeper.
-
-**`/ds-migration-guide`** — Run when a DS version upgrade has breaking changes. Scans a specific team's codebase for affected usage, generates step-by-step migration instructions tailored to their code, and estimates effort.
-
-**`/ds-office-hours-prep`** — Run before office hours or design council meetings. Synthesizes recent Slack questions, open issues, PR review themes, and survey feedback into a briefing. Surfaces recurring topics that may warrant new docs or components.
-
-**`/ds-pattern-scout`** — Run periodically or before roadmap planning. Searches product team codebases for repeated UI patterns built outside the DS. Surfaces candidates for systematization with frequency and variation evidence — finds desire paths worth paving.
+**`/ds-release-notes`** — Generate categorized release notes from Git history, tailored for different audiences. Optionally post to Slack or Notion.
 
 ---
 
-### Domain 6: AI-Augmented Creation
+### Documentation & Knowledge
 
-Skills that scaffold, audit, test, and translate — accelerating component creation while maintaining quality and consistency.
+Reducing the documentation burden while making DS knowledge accessible to everyone who needs it.
 
-**`/ds-component-scaffold`** — Run when starting a new component. Takes a Figma design and target framework, generates a component skeleton following the DS's conventions, tokens, and coding standards — including Storybook story and basic tests. Always requires human review.
+**`/ds-component-doc`** — Generate documentation from code and design specs: description, usage guidance, props/API, do/don't examples, accessibility notes. Adapts to the reader's role.
 
-**`/ds-a11y-audit`** — Run on any component or page to check accessibility. Runs automated checks (catching ~57% of real-world issues), categorizes what needs human review, and generates fix suggestions with DS-specific context. Produces per-component accessibility scorecards.
+**`/ds-usage-guidance`** — "Which component should I use for X?" Structured recommendation with rationale and code examples.
 
-**`/ds-test-generate`** — Run after building or modifying a component. Generates unit and interaction tests based on props, variants, and documented behavior — covering rendering, accessibility, keyboard interaction, and state changes in the team's testing framework.
+**`/ds-onboarding-guide`** — Personalized onboarding for a new team or engineer based on their stack, likely component needs, and common pitfalls.
 
-**`/ds-framework-translate`** — Run when a component needs to exist in multiple frameworks. Translates an implementation from one framework to another (React to Vue, Web Components to Angular, etc.) while preserving shared tokens, stories, and documentation structure.
+**`/ds-support-answer`** — Answer any DS usage question by searching documentation, Decision Memory, and patterns. Every answer strengthens the knowledge base.
 
 ---
 
-### Domain 7: AI Readiness
+### Adoption & Health
 
-Skills that assess, generate, and optimize — preparing the design system to serve as a control plane for AI-driven product delivery.
+Translating system activity into outcomes that leadership and the DS team can act on.
 
-**`/ds-ai-readiness-audit`** — Run when evaluating how well the DS serves AI coding tools. Scores semantic token quality, documentation completeness, spec file coverage, governance rule structure, source authority model, and MCP availability. Identifies what's missing from the control plane.
+**`/ds-adoption-report`** — Periodic report translating usage into delivery outcomes: time-to-ship, rework reduction, onboarding speed. Leads with what the system enabled, not adoption counts.
 
-**`/ds-spec-file-generate`** — Run when setting up or updating AI tool integration. Generates spec/rules files (CLAUDE.md, .cursor/rules/, llms.txt) from the DS's components, tokens, governance rules, and decision records — encoding organizational context for AI consumption.
+**`/ds-survey-synthesis`** — Synthesize signals from surveys, office hours, Slack, and support tickets. Identify themes, sentiment, and prioritized improvement recommendations.
 
-**`/ds-context-optimize`** — Run when AI tools are producing non-compliant output. Diagnoses root cause (usually missing context, not bad AI), identifies gaps in spec files or documentation, and tracks regeneration cycles as a signal of context quality. Fewer cycles to correctness = better control plane.
+**`/ds-contributor-health`** — Track contribution patterns across teams. Who's contributing, velocity trends, and early warnings of disengagement.
+
+---
+
+### Product Team Partnership
+
+Making the DS team a force multiplier for product teams, not a bottleneck.
+
+**`/ds-pr-review`** — Review PRs for component usage, token adherence, accessibility, naming. Suggestions with rationale — a guide, not a gatekeeper.
+
+**`/ds-migration-guide`** — Scan a team's codebase for usage affected by breaking changes, generate step-by-step migration instructions, estimate effort.
+
+**`/ds-office-hours-prep`** — Synthesize recent questions, issues, and PR themes into a briefing for office hours or design council meetings.
+
+**`/ds-pattern-scout`** — Search product team codebases for repeated UI patterns built outside the DS. Surface candidates for systematization with frequency evidence. Find desire paths worth paving.
+
+---
+
+### AI-Augmented Creation
+
+Accelerating component creation while maintaining quality and consistency.
+
+**`/ds-component-scaffold`** — Generate a component skeleton from a Figma design and target framework, following the DS's conventions, tokens, and coding standards. Always requires human review.
+
+**`/ds-a11y-audit`** — Automated accessibility checks catching ~57% of real-world issues, with categorization of what needs human review and fix suggestions with DS-specific context.
+
+**`/ds-test-generate`** — Generate unit and interaction tests based on props, variants, and documented behavior.
+
+**`/ds-framework-translate`** — Translate a component from one framework to another while preserving shared tokens, stories, and documentation structure.
+
+---
+
+### AI Readiness
+
+Preparing the design system to function as a control plane for AI-driven delivery. This is where it gets interesting.
+
+**`/ds-ai-readiness-audit`** — Score how well the DS serves AI coding tools across semantic token quality, documentation completeness, spec file coverage, governance structure, source authority, and MCP availability.
+
+**`/ds-spec-file-generate`** — Generate spec/rules files (CLAUDE.md, .cursor/rules/, llms.txt) that encode DS context for AI tools. Turn organizational knowledge into machine-readable infrastructure.
+
+**`/ds-context-optimize`** — When AI tools produce non-compliant output, diagnose the root cause. It's usually missing context, not bad AI. Track regeneration cycles as a signal of context quality. Fewer cycles to correctness means a better control plane.
 
 ## Skill Chaining
 
-Skills are designed to work independently, but they're more powerful in sequence. Suggested chains:
+Skills work independently, but they compound in sequence:
 
 ```
 /ds-maturity-assessment → /ds-ai-readiness-audit → /ds-spec-file-generate
@@ -176,9 +157,6 @@ Skills are designed to work independently, but they're more powerful in sequence
 /ds-deprecation-plan → /ds-migration-guide → /ds-impact-analysis
   Plan deprecation → generate guides → track impact
 
-/ds-survey-synthesis → /ds-adoption-report → /ds-office-hours-prep
-  Synthesize feedback → report to leadership → prep for discussion
-
 /ds-pattern-scout → /ds-decision-record → /ds-component-scaffold → /ds-a11y-audit → /ds-test-generate → /ds-component-doc
   Discover → decide → build → verify → test → document
 ```
@@ -187,42 +165,44 @@ Skills are designed to work independently, but they're more powerful in sequence
 
 ```
 design-system-skills/
-├── .claude-plugin/plugin.json     Plugin manifest
-├── marketplace.json               Distribution config
-├── agents/                        Subagent methodologies
-│   ├── code-scanner.md            Codebase pattern search
-│   ├── signal-gatherer.md         Multi-source signal collection
-│   └── source-comparator.md       Cross-source conflict detection
-├── context/                       Shared context (read by all skills)
-│   ├── ds-context-guide.md        MCP detection, config, degradation
-│   ├── governance-philosophy.md   "Guide, don't police" principles
-│   └── output-patterns.md        Standard output formats
-└── skills/                        29 skill definitions
-    └── ds-*/SKILL.md
+├── .claude/skills/
+│   ├── agents/                    Subagent methodologies
+│   │   ├── code-scanner.md        Codebase pattern search
+│   │   ├── signal-gatherer.md     Multi-source signal collection
+│   │   └── source-comparator.md   Cross-source conflict detection
+│   ├── context/                   Shared context (loaded by all skills)
+│   │   ├── ds-context-guide.md    MCP detection, configuration, graceful degradation
+│   │   ├── governance-philosophy.md   "Guide, don't police" principles
+│   │   └── output-patterns.md    Standard output formats and audience conventions
+│   └── ds-*/SKILL.md             29 skill definitions
+└── README.md
 ```
 
-**Agents** are methodology files that skills reference when launching parallel subagents for code scanning, signal gathering, or source comparison. They ship inside the plugin — no external dependencies.
+**Agents** are methodology files that skills reference when launching parallel subagents for code scanning, signal gathering, or source comparison. They run as haiku-tier models for cost efficiency and include output contracts to keep return sizes bounded.
 
-**Context** files are the shared brain. Every skill reads the context guide to detect available integrations and adapt. The governance philosophy ensures consistent tone across all governance-related skills.
+**Context** files are the shared brain. Every skill reads the context guide to detect integrations and adapt. The governance philosophy ensures all governance-related skills operate as suggestion engines, not gatekeepers. Output patterns enforce consistent formatting across audiences.
 
 ## Design Principles
 
-1. **Zero required integrations.** Every MCP is optional. Skills detect, ask, and degrade gracefully.
-2. **Guide, don't police.** Governance skills suggest improvements with rationale, not just flags.
-3. **Outcomes over adoption.** Metrics skills lead with delivery impact, not component counts.
-4. **Platform-agnostic.** Works with any DS platform MCP through a context abstraction layer.
-5. **Compounds over time.** Decision Memory gets richer with every use, making all skills smarter.
-6. **Start with reality.** Skills honor desire paths and organizational reality over theoretical purity.
+**Zero required integrations.** Every MCP is optional. Skills detect what's available, adapt, and produce the best output they can from whatever they have. If nothing is available, they work from conversation context.
+
+**Guide, don't police.** Governance skills surface the *why* behind every rule and offer a path to compliance. A rule without a rationale is just arbitrary enforcement — and these skills flag that gap rather than enforcing it.
+
+**Outcomes over adoption.** "47 components adopted" means nothing. "47 components in active use across 12 product teams, saving an estimated 340 hours of duplicated implementation effort per quarter" — that's a different conversation with leadership.
+
+**Compounds over time.** Decision Memory gets richer with every use, making every skill in the suite smarter. The investment accrues.
+
+**Start with reality.** Skills honor desire paths and organizational reality over theoretical purity. A team using 60% of the design system well is better than a team forced to use 100% resentfully.
 
 ## Contributing
 
-Contributions welcome. Each skill is a standalone SKILL.md file — easy to add, modify, or extend.
+Each skill is a standalone SKILL.md file. To add or modify skills:
 
-- Skills should read `context/ds-context-guide.md` for environment detection
-- Skills should read `context/governance-philosophy.md` if they involve governance or review
-- Skills should follow `context/output-patterns.md` for consistent formatting
+- Read `context/ds-context-guide.md` for environment detection patterns
+- Read `context/governance-philosophy.md` if the skill involves governance or review
+- Follow `context/output-patterns.md` for consistent formatting
 - All integrations must be optional with graceful degradation
 
 ## License
 
-License TBD. This project is not yet licensed for public distribution.
+License TBD.
